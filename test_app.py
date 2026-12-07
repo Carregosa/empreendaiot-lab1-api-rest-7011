@@ -6,8 +6,7 @@ def test_health_endpoint():
     assert response.status_code == 200
     dados = response.get_json()
     assert dados["status"] == "ok"
-    # Falha proposital para validar a barreira de CI (espera 0000 em vez de 7011)
-    assert dados["aluno_id"] == "aluno-0000"
+    assert dados["aluno_id"] == "aluno-7011"
 
 def test_upsert_item_sem_nome_retorna_400():
     client = app.test_client()
